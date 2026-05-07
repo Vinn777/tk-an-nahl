@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@100..900&display=swap');
+
+:root {
+    --primary-color: #1E5128; /* Forest Green */
+    --primary-light: #4E944F;
+    --secondary-color: #FFC107; /* Honey Yellow */
+    --secondary-dark: #FFA000;
+    --accent-color: #D1E8E2; /* Light Sage */
+    --bg-color: #FCFBF4; /* Soft Cream */
+    --text-color: #191919;
+    --text-light: #FFFFFF;
+    --transition: all 0.3s ease;
+    --shadow: 0 4px 15px rgba(0,0,0,0.1);
+    --border-radius: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Fredoka', cursive;
+    color: var(--primary-color);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Navigation */
+nav {
+    background-color: #ffffff;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-family: 'Fredoka', cursive;
+}
+
+.logo img {
+    height: 50px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-weight: 600;
+    color: var(--primary-color);
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--secondary-color);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after, 
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--secondary-dark);
+}
+
+.cta-button {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    box-shadow: 0 4px 0 var(--secondary-dark);
+    transition: var(--transition);
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 0 var(--secondary-dark);
+}
+
+.cta-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 0 var(--secondary-dark);
+}
+
+/* Sections */
+section {
+    padding: 5rem 10%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+}
+
+.section-title span {
+    color: var(--secondary-color);
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 80vh;
+    gap: 2rem;
+    background: linear-gradient(135deg, var(--bg-color) 0%, var(--accent-color) 100%);
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #555;
+}
+
+.hero-image {
+    flex: 1;
+    position: relative;
+}
+
+.hero-image img {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    box-shadow: var(--shadow);
+    animation: blob 10s infinite alternate;
+}
+
+@keyframes blob {
+    0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    100% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 4rem 10% 2rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-info h3 {
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a:hover {
+    color: var(--secondary-color);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9rem;
+}
+
+/* Honeycomb Background */
+.honeycomb-bg {
+    background-color: var(--accent-color);
+    background-image: 
+        radial-gradient(circle at 100% 150%, var(--bg-color) 24%, var(--accent-color) 25%, var(--accent-color) 28%, var(--bg-color) 29%, var(--bg-color) 36%, var(--accent-color) 36%, var(--accent-color) 40%, transparent 40%, transparent),
+        radial-gradient(circle at 0 150%, var(--bg-color) 24%, var(--accent-color) 25%, var(--accent-color) 28%, var(--bg-color) 29%, var(--bg-color) 36%, var(--accent-color) 36%, var(--accent-color) 40%, transparent 40%, transparent),
+        radial-gradient(circle at 50% 100%, var(--accent-color) 10%, var(--bg-color) 11%, var(--bg-color) 23%, var(--accent-color) 24%, var(--accent-color) 30%, var(--bg-color) 31%, var(--bg-color) 43%, var(--accent-color) 44%, var(--accent-color) 50%, transparent 50%, transparent),
+        radial-gradient(circle at 100% 50%, var(--accent-color) 5%, var(--bg-color) 6%, var(--bg-color) 15%, var(--accent-color) 16%, var(--accent-color) 20%, var(--bg-color) 21%, var(--bg-color) 30%, var(--accent-color) 31%, var(--accent-color) 35%, var(--bg-color) 36%, var(--bg-color) 45%, var(--accent-color) 46%, var(--accent-color) 49%, transparent 50%, transparent),
+        radial-gradient(circle at 0 50%, var(--accent-color) 5%, var(--bg-color) 6%, var(--bg-color) 15%, var(--accent-color) 16%, var(--accent-color) 20%, var(--bg-color) 21%, var(--bg-color) 30%, var(--accent-color) 31%, var(--accent-color) 35%, var(--bg-color) 36%, var(--bg-color) 45%, var(--accent-color) 46%, var(--accent-color) 49%, transparent 50%, transparent);
+    background-size: 100px 50px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    .nav-links {
+        display: none;
+    }
+}
